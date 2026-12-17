@@ -1,4 +1,4 @@
-﻿# zizhenghua.com
+# zizhenghua.com
 
 A股量化数据平台：Spring Boot 后端、回测引擎与数据采集管道
 
