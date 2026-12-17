@@ -1,0 +1,16 @@
+# Data collection server
+35 9 * * 1-5 cd /opt/quant-pipeline && .venv/bin/python fetch_unified.py >> /var/log/quant-pipeline/update.log 2>&1
+30 10 * * 1-5 cd /opt/quant-pipeline && .venv/bin/python fetch_unified.py >> /var/log/quant-pipeline/update.log 2>&1
+30 11 * * 1-5 cd /opt/quant-pipeline && .venv/bin/python fetch_unified.py >> /var/log/quant-pipeline/update.log 2>&1
+0 14 * * 1-5 cd /opt/quant-pipeline && .venv/bin/python fetch_unified.py >> /var/log/quant-pipeline/update.log 2>&1
+0 15 * * 1-5 cd /opt/quant-pipeline && .venv/bin/python fetch_unified.py >> /var/log/quant-pipeline/update.log 2>&1
+30 15 * * 1-5 cd /opt/quant-pipeline && .venv/bin/python fetch_unified.py >> /var/log/quant-pipeline/update.log 2>&1
+0 1 1 * * cd /opt/quant-pipeline && .venv/bin/python setup_stocks.py >> /var/log/quant-pipeline/setup_stocks.log 2>&1
+0 20 1 * * cd /opt/quant-pipeline && .venv/bin/python fetch_financial_akshare.py >> /var/log/quant-pipeline/fin_indicator.log 2>&1
+30 19 * * 1-5 cd /opt/quant-pipeline && .venv/bin/python fetch_daily_basic.py >> /var/log/quant-pipeline/daily_basic.log 2>&1
+0 17 * * * /opt/quant-pipeline/check_log.sh >> /var/log/quant-pipeline/stock_fetch_check.log 2>&1
+45 9 * * 1-5 cd /opt/quant-pipeline && flock -n /tmp/adj_factor.lock .venv/bin/python fetch_adj_factor.py >> /var/log/quant-pipeline/adj_factor.log 2>&1
+50 9 * * 1-5 cd /opt/quant-pipeline && flock -n /tmp/stk_limit.lock .venv/bin/python fetch_stk_limit.py >> /var/log/quant-pipeline/stk_limit.log 2>&1
+
+# Application server
+30 16 * * 1-5 cd /opt/quant-pipeline && .venv/bin/python update_history_pg.py >> /var/log/history_update.log 2>&1

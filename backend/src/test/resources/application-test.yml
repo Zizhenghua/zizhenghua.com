@@ -1,0 +1,59 @@
+﻿# ===== 娴嬭瘯鐜閰嶇疆 =====
+
+spring:
+  # ===== 鏁版嵁搴擄紙閫氳繃 SSH 闅ч亾杩炶繙绋?quant_test锛?====
+  datasource:
+    url: jdbc:postgresql://localhost:5432/quant_test
+    username: stock_user
+    password: ${DB_PASSWORD:}
+    driver-class-name: org.postgresql.Driver
+
+  # ===== JPA =====
+  jpa:
+    hibernate:
+      # 馃啎 create-drop 鈫?none
+      # 鍘熷洜锛氭祴璇曞簱 schema 宸叉墜鍔ㄥ缓濂斤紝涓嶉渶瑕?Hibernate 閲嶅缓
+      ddl-auto: none
+    show-sql: false
+    open-in-view: false
+
+  # ===== Flyway =====
+  flyway:
+    # 馃啎 娴嬭瘯搴?schema 宸叉墜鍔ㄥ缓濂斤紝涓嶇敤 Flyway
+    enabled: false
+
+  # ===== 鍏抽棴瀹氭椂浠诲姟锛堥伩鍏嶆祴璇曟椂鎺ㄩ€侀拤閽夛級=====
+  task:
+    scheduling:
+      enabled: false
+
+  main:
+    banner-mode: off
+
+server:
+  port: 0
+
+logging:
+  level:
+    root: WARN
+    org.example: INFO
+    org.springframework.test: WARN
+    org.hibernate.SQL: WARN
+
+jwt:
+  secret: test-secret-key-for-unit-test-only-32chars
+  access-expiration: 3600000
+  refresh-expiration: 2592000000
+
+aliyun:
+  sms:
+    access-key-id: test-key
+    access-key-secret: test-secret
+    sign-name: 娴嬭瘯绛惧悕
+    template-code: "100001"
+
+dingtalk:
+  webhook: ""
+
+rate-limit:
+  trusted-proxies: ""

@@ -1,0 +1,114 @@
+# ===== 生产环境配置 =====
+
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      idle-timeout: 300000
+      connection-timeout: 30000
+      max-lifetime: 1800000
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: false
+    open-in-view: false
+
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    baseline-version: 1
+    baseline-description: baseline before flyway
+    locations: classpath:db/migration
+
+  # 🆕 Spring MVC 配置
+  mvc:
+    throw-exception-if-no-handler-found: true
+  web:
+    resources:
+      add-mappings: false
+
+  cache:
+    type: redis
+    redis:
+      time-to-live: 300000
+      cache-null-values: false
+
+  data:
+    redis:
+      host: ${REDIS_HOST:127.0.0.1}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      timeout: 3000ms
+      lettuce:
+        pool:
+          max-active: 16
+          max-idle: 8
+          min-idle: 2
+
+server:
+  port: 8080
+
+jwt:
+  secret: ${JWT_SECRET}
+  access-expiration: 3600000
+  refresh-expiration: 2592000000
+
+cors:
+  allowed-origins: ${CORS_ORIGINS}
+
+dingtalk:
+  webhook: ${DINGTALK_WEBHOOK:}
+
+aliyun:
+  sms:
+    access-key-id: ${ALIYUN_SMS_ACCESS_KEY_ID:}
+    access-key-secret: ${ALIYUN_SMS_ACCESS_KEY_SECRET:}
+    sign-name: ${ALIYUN_SMS_SIGN_NAME:恒锐创岳}
+    template-code: ${ALIYUN_SMS_TEMPLATE_CODE:100001}
+
+# ===== DeepSeek AI 配置 =====
+deepseek:
+  api-key: ${DEEPSEEK_API_KEY:}
+  base-url: https://api.deepseek.com
+  model: deepseek-chat
+  timeout: 120000
+
+# ===== AI 限流（按身份分层）=====
+ai:
+  limit:
+    anonymous: 30
+    registered: 100
+
+# ===== 🆕 Agent 限流（按身份分层）=====
+agent:
+  limit:
+    anonymous: 10      # 匿名用户：10 次/天
+    registered: 50     # 注册用户：50 次/天
+
+# ===== 限流可信代理 =====
+rate-limit:
+  trusted-proxies: ${TRUSTED_PROXIES:}
+
+# ===== 日志 =====
+logging:
+  level:
+    root: INFO
+    org.example: INFO
+    org.hibernate.SQL: WARN
+    org.springframework: WARN
+
+# ===== 健康检查 =====
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never

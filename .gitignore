@@ -1,0 +1,22 @@
+﻿# Maven / build
+target/
+*.class
+*.jar
+dist/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Secrets
+.env
+.env.*
+!**/.env.example
+*.http
+*.pem
+*.key
+
+# Logs / local data
+logs/
+*.log

@@ -1,0 +1,9 @@
+akshare==1.18.84
+pandas==3.0.5
+pqquotation==0.8.5
+psycopg2-binary==2.9.12
+python-dotenv==1.2.2
+redis==8.1.0
+requests==2.34.2
+SQLAlchemy==2.0.51
+tushare==1.4.29
