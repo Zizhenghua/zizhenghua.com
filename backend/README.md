@@ -1,6 +1,6 @@
 # quant-backend
 
-![Backend Tests](https://github.com/Zizhenghua/quant-backend/actions/workflows/test.yml/badge.svg)
+![Backend Tests](https://github.com/Zizhenghua/zizhenghua.com/actions/workflows/test.yml/badge.svg)
 
 A股量化分析与回测平台（后端）
 
